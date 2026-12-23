@@ -103,7 +103,7 @@ class Service:
             if path=='/prepare':
                 topic=data.get('topic')
                 need(topic in self.topics,'主題無效')
-                need(not db.execute("SELECT 1 FROM subs WHERE u=? AND topic=? AND state='waiting'",(user,topic)).fetchone(),'已訂閲')
+                need(not db.execute("SELECT 1 FROM subs WHERE u=? AND topic=? AND state='waiting'",(user,topic)).fetchone(),'已訂閱')
                 permit=secrets.token_urlsafe(18)
                 db.execute('DELETE FROM permits WHERE expiry<?',(now,))
                 db.execute('INSERT INTO permits VALUES(?,?,?,?)',(permit,user,topic,now+1800))
