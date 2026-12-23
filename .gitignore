@@ -1,0 +1,14 @@
+data/
+test-work/
+__pycache__/
+*.sqlite*
+topics.live.json
+project.private.config.json
+.env
+
+
+.env.*
+!.env.example
+*.log
+*.pem
+*.key

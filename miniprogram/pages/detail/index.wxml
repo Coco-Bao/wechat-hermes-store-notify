@@ -1,0 +1,1 @@
+<view class="title">到货记录</view><view wx:if="{{event}}" class="card"><view>{{event.title}}</view><view class="muted">到货时间 {{event.time}}</view><view>本页展示本次到货记录，实时余量请向门店查询。</view></view><view>{{message}}</view>

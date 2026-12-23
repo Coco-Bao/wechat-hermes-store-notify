@@ -1,0 +1,1 @@
+page{background:#f2f5f1;color:#173a34;font-family:sans-serif;padding:32rpx}.card{background:white;border-radius:18rpx;margin:20rpx 0;padding:28rpx}.title{font-size:38rpx;font-weight:bold}.muted{color:#536963;font-size:27rpx;margin:14rpx 0}button{margin:18rpx 0;background:#215b50;color:white;font-size:29rpx}

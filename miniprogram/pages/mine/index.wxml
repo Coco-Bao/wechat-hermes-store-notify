@@ -1,0 +1,1 @@
+<view class="title">我的提醒</view><view wx:for="{{rows}}" wx:key="id" class="card"><view>{{item.title}}</view><view class="muted">{{item.label}}</view><button wx:if="{{item.state==='waiting' || item.state==='queued'}}" data-id="{{item.id}}" bindtap="cancel">取消提醒</button></view><view>{{message}}</view>

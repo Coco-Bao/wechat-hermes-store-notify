@@ -1,0 +1,20 @@
+[
+  {
+    "id": "coffee",
+    "title": "中环店 · 浅烘咖啡豆 250 克",
+    "template": "DEMO_RESTOCK",
+    "fields": {
+      "thing1": "title",
+      "time2": "time"
+    }
+  },
+  {
+    "id": "tea",
+    "title": "中环店 · 茉莉茶 100 克",
+    "template": "DEMO_RESTOCK",
+    "fields": {
+      "thing1": "title",
+      "time2": "time"
+    }
+  }
+]

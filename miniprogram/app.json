@@ -1,0 +1,24 @@
+{
+  "pages": [
+    "pages/topics/index",
+    "pages/mine/index",
+    "pages/detail/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "门店到货提醒",
+    "navigationBarBackgroundColor": "#204f45",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "list": [
+      {
+        "pagePath": "pages/topics/index",
+        "text": "订阅提醒"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的提醒"
+      }
+    ]
+  }
+}
