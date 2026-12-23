@@ -1,7 +1,7 @@
 [
   {
     "id": "coffee",
-    "title": "中环店 · 浅烘咖啡豆 250 克",
+    "title": "中環店 · 淺烘咖啡豆 250 克",
     "template": "DEMO_RESTOCK",
     "fields": {
       "thing1": "title",
@@ -10,7 +10,7 @@
   },
   {
     "id": "tea",
-    "title": "中环店 · 茉莉茶 100 克",
+    "title": "中環店 · 茉莉茶 100 克",
     "template": "DEMO_RESTOCK",
     "fields": {
       "thing1": "title",

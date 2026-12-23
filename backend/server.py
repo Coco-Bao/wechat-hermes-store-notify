@@ -13,9 +13,9 @@ def make_handler(service):
         def do_POST(self):
             try:
                 size=int(self.headers.get('Content-Length','0'))
-                if not 0<size<=8192: raise Problem(400,'请求大小无效')
+                if not 0<size<=8192: raise Problem(400,'請求大小無效')
                 payload=json.loads(self.rfile.read(size))
-                if not isinstance(payload,dict): raise Problem(400,'需要 JSON 对象')
+                if not isinstance(payload,dict): raise Problem(400,'需要 JSON 對象')
                 auth=self.headers.get('Authorization','')
                 result=service.handle(self.path,payload,auth.removeprefix('Bearer ') if auth.startswith('Bearer ') else '',
                                       self.headers.get('X-Operator','service')[:80])
@@ -23,11 +23,11 @@ def make_handler(service):
             except Problem as e:
                 status,result=e.status,{'error':str(e)}
             except sqlite3.IntegrityError:
-                status,result=409,{'error':'记录已存在，请刷新'}
+                status,result=409,{'error':'記錄已存在，請刷新'}
             except (ValueError,TypeError):
-                status,result=400,{'error':'请求值无效'}
+                status,result=400,{'error':'請求值無效'}
             except Exception:
-                status,result=503,{'error':'服务暂时不可用'}
+                status,result=503,{'error':'服務暫時不可用'}
             out=json.dumps(result,ensure_ascii=False).encode()
             self.send_response(status)
             self.send_header('Content-Type','application/json; charset=utf-8')

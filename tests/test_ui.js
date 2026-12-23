@@ -50,7 +50,7 @@ async function test(){
   assert.equal(page.data.rows[0].active,true)
   require('../miniprogram/pages/mine/index')
   await page.onShow()
-  assert.equal(page.data.rows[0].label,'等待到货')
+  assert.equal(page.data.rows[0].label,'等待到貨')
   await page.cancel({currentTarget:{dataset:{id:'P'}}})
   assert.equal(page.data.rows.length,0)
   require('../miniprogram/pages/detail/index')

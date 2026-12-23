@@ -3,8 +3,8 @@ function post(path, data, token) {
   return new Promise((resolve, reject) => wx.request({
     url: config.base + path, method: 'POST', data,
     header: {Authorization: 'Bearer ' + (token || '')},
-    success: r => r.statusCode === 200 ? resolve(r.data) : reject(Object.assign(new Error(r.data.error || '服务请求失败'), {status:r.statusCode})),
-    fail: () => reject(new Error('连接失败，请检查服务与网络'))
+    success: r => r.statusCode === 200 ? resolve(r.data) : reject(Object.assign(new Error(r.data.error || '服務請求失敗'), {status:r.statusCode})),
+    fail: () => reject(new Error('連接失敗，請檢查服務與網絡'))
   }))
 }
 App({

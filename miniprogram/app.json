@@ -5,7 +5,7 @@
     "pages/detail/index"
   ],
   "window": {
-    "navigationBarTitleText": "门店到货提醒",
+    "navigationBarTitleText": "門店到貨提醒",
     "navigationBarBackgroundColor": "#204f45",
     "navigationBarTextStyle": "white"
   },
@@ -13,7 +13,7 @@
     "list": [
       {
         "pagePath": "pages/topics/index",
-        "text": "订阅提醒"
+        "text": "訂閲提醒"
       },
       {
         "pagePath": "pages/mine/index",

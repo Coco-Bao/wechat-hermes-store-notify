@@ -25,21 +25,21 @@ def digest(s):
 
 class Service:
     def __init__(self, directory, topics, key, live=False):
-        need(len(key)>=32,'运营密钥至少32字符')
+        need(len(key)>=32,'運營密鑰至少32字符')
         self.key, self.live = key, live
         self.topics = {t['id']:t for t in topics}
-        need(len(self.topics)==len(topics)>0,'主题编号重复或为空')
+        need(len(self.topics)==len(topics)>0,'主題編號重複或為空')
         for t in topics:
             need(re.fullmatch(r'[a-z0-9_-]+',t['id']) and t['fields'] and
                  set(t['fields'].values()) <= {'title','time'} and t['template'] and
-                 0<len(t['title'])<=20,'检查主题配置和标题长度')
+                 0<len(t['title'])<=20,'檢查主題配置和標題長度')
             for field, source in t['fields'].items():
                 need(re.fullmatch(('thing' if source=='title' else 'time')+r'[0-9]+',field),'首版支持 thing 和 time 字段')
         self.wx = None
         if live:
-            need(all(not t['template'].startswith('DEMO') for t in topics),'请配置真实模板')
+            need(all(not t['template'].startswith('DEMO') for t in topics),'請配置真實模板')
             state=os.environ.get('WX_STATE','trial')
-            need(state in ('trial','formal','developer'),'WX_STATE 无效')
+            need(state in ('trial','formal','developer'),'WX_STATE 無效')
             self.wx=WeChat(os.environ['WX_APPID'],os.environ['WX_SECRET'],state)
         directory.mkdir(exist_ok=True,parents=True)
         self.file=directory/'store.sqlite'
@@ -56,7 +56,7 @@ class Service:
             fingerprint=digest(json.dumps([live,os.getenv('WX_APPID') if live else 'mock',topics],sort_keys=True))
             db.execute("INSERT OR IGNORE INTO settings VALUES('configuration',?)",(fingerprint,))
             need(db.execute("SELECT v FROM settings WHERE k='configuration'").fetchone()[0]==fingerprint,
-                 '数据库与环境或主题配置不匹配，请迁移后使用')
+                 '數據庫與環境或主題配置不匹配，請遷移後使用')
             db.execute("UPDATE deliveries SET state='unknown' WHERE state='sending'")
             db.execute("UPDATE subs SET state='unknown' WHERE state='sending'")
 
@@ -75,9 +75,9 @@ class Service:
         now=time.time()
         if path=='/login':
             code=data.get('code','')
-            need(isinstance(code,str) and 0<len(code)<=256,'登录凭证无效')
+            need(isinstance(code,str) and 0<len(code)<=256,'登錄憑證無效')
             user=self.wx.login(code) if self.live else 'mock-'+digest(code)
-            need(user,'微信登录失败',401)
+            need(user,'微信登錄失敗',401)
             token=secrets.token_urlsafe(32)
             with self.db() as db:
                 db.execute('DELETE FROM sessions WHERE expiry<?',(now,))
@@ -89,21 +89,21 @@ class Service:
                 need(row,'找不到事件',404)
                 return dict(row)
             if path.startswith('/ops/'):
-                need(hmac.compare_digest(bearer.encode(),self.key.encode()),'无运营权限',403)
+                need(hmac.compare_digest(bearer.encode(),self.key.encode()),'無運營權限',403)
                 if path=='/ops/topics': return list(self.topics.values())
                 if path=='/ops/send': return self.enqueue(db,data,actor,now)
                 if path=='/ops/status': return self.status(db,data.get('id'))
-                raise Problem(404,'未知运营接口')
+                raise Problem(404,'未知運營接口')
             session=db.execute('SELECT u FROM sessions WHERE token=? AND expiry>?',(digest(bearer),now)).fetchone()
-            need(session,'请重新登录',401)
+            need(session,'請重新登錄',401)
             user=session['u']
             if path=='/topics': return list(self.topics.values())
             if path=='/mine':
                 return [dict(r) for r in db.execute('SELECT id,topic,state FROM subs WHERE u=? ORDER BY at DESC',(user,))]
             if path=='/prepare':
                 topic=data.get('topic')
-                need(topic in self.topics,'主题无效')
-                need(not db.execute("SELECT 1 FROM subs WHERE u=? AND topic=? AND state='waiting'",(user,topic)).fetchone(),'已订阅')
+                need(topic in self.topics,'主題無效')
+                need(not db.execute("SELECT 1 FROM subs WHERE u=? AND topic=? AND state='waiting'",(user,topic)).fetchone(),'已訂閲')
                 permit=secrets.token_urlsafe(18)
                 db.execute('DELETE FROM permits WHERE expiry<?',(now,))
                 db.execute('INSERT INTO permits VALUES(?,?,?,?)',(permit,user,topic,now+1800))
@@ -113,24 +113,24 @@ class Service:
                 old=db.execute('SELECT id FROM subs WHERE id=? AND u=?',(pid,user)).fetchone()
                 if old: return {'id':pid}
                 p=db.execute('SELECT * FROM permits WHERE id=? AND u=? AND expiry>?',(pid,user,now)).fetchone()
-                need(p and data.get('accepted')==self.topics[p['topic']]['template'],'授权无效或登记已过期')
+                need(p and data.get('accepted')==self.topics[p['topic']]['template'],'授權無效或登記已過期')
                 db.execute("INSERT INTO subs VALUES(?,?,?,?, 'waiting')",(pid,user,p['topic'],now))
                 return {'id':pid}
             if path=='/cancel':
                 sid=data.get('id')
                 changed=db.execute("UPDATE subs SET state='cancelled' WHERE id=? AND u=? AND state IN ('waiting','queued')",(sid,user)).rowcount
-                need(changed,'当前状态无法取消',409)
+                need(changed,'當前狀態無法取消',409)
                 db.execute("UPDATE deliveries SET state='skipped' WHERE sub=? AND state='queued'",(sid,))
                 return {'cancelled':True}
             raise Problem(404,'未知接口')
 
     def enqueue(self,db,data,actor,now):
         eid,topic,at=data.get('id',''),data.get('topic'),data.get('at')
-        need(isinstance(eid,str) and re.fullmatch(r'[A-Za-z0-9_-]{1,64}',eid),'需要唯一到货单号')
-        need(topic in self.topics and isinstance(at,int) and 0<at<=int(now*1000),'主题或到货时间无效')
+        need(isinstance(eid,str) and re.fullmatch(r'[A-Za-z0-9_-]{1,64}',eid),'需要唯一到貨單號')
+        need(topic in self.topics and isinstance(at,int) and 0<at<=int(now*1000),'主題或到貨時間無效')
         old=db.execute('SELECT topic,at FROM events WHERE id=?',(eid,)).fetchone()
         if old:
-            need((topic,at)==tuple(old),'同单号与原事件不一致',409)
+            need((topic,at)==tuple(old),'同單號與原事件不一致',409)
             return self.status(db,eid)
         title=self.topics[topic]['title']
         local=datetime.fromtimestamp(at/1000,timezone(timedelta(hours=8))).strftime('%Y-%m-%d %H:%M')
@@ -141,7 +141,7 @@ class Service:
         return self.status(db,eid)
 
     def status(self,db,eid):
-        need(db.execute('SELECT 1 FROM events WHERE id=?',(eid,)).fetchone(),'未知任务',404)
+        need(db.execute('SELECT 1 FROM events WHERE id=?',(eid,)).fetchone(),'未知任務',404)
         return {'id':eid,'counts':dict(db.execute('SELECT state,count(*) FROM deliveries WHERE event=? GROUP BY state',(eid,)))}
 
     def step(self):

@@ -28,13 +28,13 @@ Page({
     try{
       const res=config.demo?{[t.template]:'accept'}:await new Promise((resolve,reject)=>
         wx.requestSubscribeMessage({tmplIds:[t.template],success:resolve,fail:reject}))
-      if(res[t.template]!=='accept'){this.setData({message:'未获得本次授权'});return}
+      if(res[t.template]!=='accept'){this.setData({message:'未獲得本次授權'});return}
       const data={permit:t.permit,accepted:t.template}
       wx.setStorageSync('pending-confirm',data)
       await app.api('/confirm',data)
       wx.removeStorageSync('pending-confirm')
       await this.onShow()
-    }catch(err){this.setData({message:err.message||err.errMsg||'登记失败，请刷新'})}
+    }catch(err){this.setData({message:err.message||err.errMsg||'登記失敗，請刷新'})}
     finally{this.setData({busy:false})}
   }
 })
